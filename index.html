@@ -103,7 +103,7 @@ case 'equals':equals();return;
 $('keys').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.num!==undefined)number(b.dataset.num);else if(b.dataset.op)setOp(b.dataset.op);else if(b.dataset.action)action(b.dataset.action)});
 document.addEventListener('keydown',e=>{if(/^[0-9.]$/.test(e.key))number(e.key);else if(e.key==='+')setOp('+');else if(e.key==='-')setOp('−');else if(e.key==='*')setOp('×');else if(e.key==='/'){e.preventDefault();setOp('÷')}else if(e.key==='Enter'||e.key==='=')equals();else if(e.key==='Backspace')action('back');else if(e.key==='Escape')action('on');else if(e.key==='%')action('percent')});
 $('historyBtn').onclick=()=>{$('history').classList.toggle('show');$('historyRows').innerHTML=history.length?history.map(x=>'<div class="histrow"><span>'+x.q+'</span><b>'+x.r+'</b></div>').join(''):'هنوز محاسبه‌ای ثبت نشده است'};
-$('taxBtn').onclick=()=>{let v=prompt('درصد مالیات را وارد کنید:',tax);if(v!==null&&Number.isFinite(+v)&&+v>=0&&+v<=100){tax=+v;$('taxRate').textContent=tax}};
+$('taxBtn').onclick=()=>{let v=prompt('درصد مالیات را وارد کنید لطفا:',tax);if(v!==null&&Number.isFinite(+v)&&+v>=0&&+v<=100){tax=+v;$('taxRate').textContent=tax}};
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='صدای کلید: '+(sound?'روشن':'خاموش2');beep()};
 show();
 })();
