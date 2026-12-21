@@ -10,27 +10,42 @@
 .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.brand{font-weight:900;font-size:23px;letter-spacing:1px;color:#30383f}.model{font-size:11px;color:#48525a;font-weight:bold}.solar{height:16px;width:75px;border-radius:3px;background:repeating-linear-gradient(90deg,#263744 0 17px,#51616a 18px 19px);border:2px solid #899197}
 .screenbox{background:#aab8a1;border:7px solid #454d4b;border-radius:7px;padding:9px 12px 7px;box-shadow:inset 0 2px 9px #25312666;margin-bottom:15px;min-height:93px;position:relative;color:#17251a}
 .screenmeta{display:flex;justify-content:space-between;font-size:10px;opacity:.8;height:15px}.screen{font-family:"Courier New",monospace;text-align:right;direction:ltr;font-size:clamp(25px,6vw,35px);font-weight:bold;white-space:nowrap;overflow:hidden;letter-spacing:1px;line-height:1.45}.subscreen{font:11px "Courier New",monospace;text-align:left;direction:ltr;opacity:.8;min-height:14px}
-.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;direction:ltr}
-/* Explicit keypad placement: 1 at bottom-right, 7 at top-right */
-#keys > button[data-num="1"]{grid-column:5;grid-row:5}
-#keys > button[data-num="2"]{grid-column:4;grid-row:5}
-#keys > button[data-num="3"]{grid-column:3;grid-row:5}
-#keys > button[data-num="4"]{grid-column:5;grid-row:4}
-#keys > button[data-num="5"]{grid-column:4;grid-row:4}
-#keys > button[data-num="6"]{grid-column:3;grid-row:4}
-#keys > button[data-num="7"]{grid-column:5;grid-row:3}
-#keys > button[data-num="8"]{grid-column:4;grid-row:3}
-#keys > button[data-num="9"]{grid-column:3;grid-row:3}
-.keys [data-action="mu"]{grid-column:2;grid-row:3}
-.keys [data-op="×"]{grid-column:1;grid-row:3}
-.keys [data-action="mminus"]{grid-column:2;grid-row:4}
-.keys [data-op="−"]{grid-column:1;grid-row:4}
-.keys [data-action="mplus"]{grid-column:2;grid-row:5}
-.keys [data-op="+"]{grid-column:1;grid-row:5}
-.keys [data-num="0"]{grid-column:4 / span 2;grid-row:6}
-.keys [data-num="."]{grid-column:3;grid-row:6}
-.keys [data-action="round"]{grid-column:2;grid-row:6}
-.keys [data-action="equals"]{grid-column:1;grid-row:6;grid-row-end:span 2}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:
+"taxminus taxplus gt mrc on"
+"percent sqrt sign back divide"
+"times mu n9 n8 n7"
+"minus mminus n6 n5 n4"
+"plus mplus n3 n2 n1"
+"equals round dot zero zero";gap:9px;direction:ltr}
+#keys [data-action="taxminus"]{grid-area:taxminus}
+#keys [data-action="taxplus"]{grid-area:taxplus}
+#keys [data-action="gt"]{grid-area:gt}
+#keys [data-action="mrc"]{grid-area:mrc}
+#keys [data-action="on"]{grid-area:on}
+#keys [data-action="percent"]{grid-area:percent}
+#keys [data-action="sqrt"]{grid-area:sqrt}
+#keys [data-action="sign"]{grid-area:sign}
+#keys [data-action="back"]{grid-area:back}
+#keys [data-op="÷"]{grid-area:divide}
+#keys [data-op="×"]{grid-area:times}
+#keys [data-action="mu"]{grid-area:mu}
+#keys [data-num="9"]{grid-area:n9}
+#keys [data-num="8"]{grid-area:n8}
+#keys [data-num="7"]{grid-area:n7}
+#keys [data-op="−"]{grid-area:minus}
+#keys [data-action="mminus"]{grid-area:mminus}
+#keys [data-num="6"]{grid-area:n6}
+#keys [data-num="5"]{grid-area:n5}
+#keys [data-num="4"]{grid-area:n4}
+#keys [data-op="+"]{grid-area:plus}
+#keys [data-action="mplus"]{grid-area:mplus}
+#keys [data-num="3"]{grid-area:n3}
+#keys [data-num="2"]{grid-area:n2}
+#keys [data-num="1"]{grid-area:n1}
+#keys [data-action="equals"]{grid-area:equals}
+#keys [data-action="round"]{grid-area:round}
+#keys [data-num="."]{grid-area:dot}
+#keys [data-num="0"]{grid-area:zero}
 button{font-family:inherit;cursor:pointer;user-select:none;border:0}
 .key{min-height:52px;border-radius:8px;background:linear-gradient(#fff,#e3e5e6);color:#242b30;box-shadow:0 3px 0 #92999e,0 4px 6px #0002;border:1px solid #fff;font-size:16px;font-weight:bold;position:relative;touch-action:manipulation}
 .key:active{transform:translateY(2px);box-shadow:0 1px 0 #92999e}
@@ -72,13 +87,13 @@ button{font-family:inherit;cursor:pointer;user-select:none;border:0}
   <button class="key fn" data-action="back">⌫</button>
   <button class="key blue" data-op="÷">÷</button>
 
-  <button class="key" data-num="7" style="grid-area:3 / 5 / 4 / 6">7</button><button class="key" data-num="8" style="grid-area:3 / 4 / 4 / 5">8</button><button class="key" data-num="9" style="grid-area:3 / 3 / 4 / 4">9</button>
+  <button class="key" data-num="7">7</button><button class="key" data-num="8">8</button><button class="key" data-num="9">9</button>
   <button class="key fn" data-action="mu">MU<small>Markup</small></button><button class="key blue" data-op="×">×</button>
 
-  <button class="key" data-num="4" style="grid-area:4 / 5 / 5 / 6">4</button><button class="key" data-num="5" style="grid-area:4 / 4 / 5 / 5">5</button><button class="key" data-num="6" style="grid-area:4 / 3 / 5 / 4">6</button>
+  <button class="key" data-num="4">4</button><button class="key" data-num="5">5</button><button class="key" data-num="6">6</button>
   <button class="key fn" data-action="mminus">M−</button><button class="key blue" data-op="−">−</button>
 
-  <button class="key" data-num="1" style="grid-area:5 / 5 / 6 / 6">1</button><button class="key" data-num="2" style="grid-area:5 / 4 / 6 / 5">2</button><button class="key" data-num="3" style="grid-area:5 / 3 / 6 / 4">3</button>
+  <button class="key" data-num="1">1</button><button class="key" data-num="2">2</button><button class="key" data-num="3">3</button>
   <button class="key fn" data-action="mplus">M+</button><button class="key blue" data-op="+">+</button>
 
   <button class="key zero" data-num="0">0</button><button class="key" data-num=".">.</button>
