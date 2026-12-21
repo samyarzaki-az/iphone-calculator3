@@ -1,4 +1,4 @@
-const CACHE = "desk-calculator-v8";
+const CACHE = "desk-calculator-v9";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./service-worker.js", "./apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
