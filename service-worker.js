@@ -1,5 +1,5 @@
-const CACHE = "desk-calculator-v2";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./service-worker.js"];
+const CACHE = "desk-calculator-v3";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./service-worker.js", "./apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
   self.skipWaiting();
@@ -18,6 +18,6 @@ self.addEventListener("fetch", event => {
         caches.open(CACHE).then(cache => cache.put(event.request, copy));
       }
       return response;
-    }).catch(() => caches.match("./index.html"));
+    }).catch(() => caches.match("./index.html")));
   }));
 });
